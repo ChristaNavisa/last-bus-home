@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LAST BUS HOME — every card is a passenger</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:#f4ead5;
+    background: radial-gradient(1100px 520px at 70% -10%, #2b3a67 0, transparent 60%),
+      linear-gradient(180deg,#10182e,#0a0f1f 70%); min-height:100vh; }
+  #app { max-width:1240px; margin:0 auto; padding:14px 20px 26px; }
+  h1 { font-size:64px; letter-spacing:6px; margin:6px 0 2px; color:#ffd166; text-shadow:0 4px 0 #7a4a12; }
+  h2 { font-size:19px; margin:10px 0 8px; color:#ffd166; letter-spacing:.4px; }
+  .title { text-align:center; padding:8px 30px 2px; }
+  .tag { font-size:21px; line-height:1.35; max-width:860px; margin:6px auto; }
+  .systems { color:#9fd8e8; font-size:17px; letter-spacing:1px; }
+  .hint { color:#b9c4de; font-size:15px; }
+  .preview { opacity:.97; }
+  .hud { display:flex; flex-wrap:wrap; gap:8px 18px; background:#1b2748; border:2px solid #ffd166;
+    border-radius:12px; padding:9px 14px; font-size:16px; align-items:center; }
+  .hud .big { color:#ffd166; font-size:20px; font-weight:bold; }
+  .strikes { color:#ff8fa3; }
+  .routemap { display:flex; align-items:center; margin:14px 4px 4px; }
+  .stop { text-align:center; font-size:14px; color:#cdd7f2; min-width:92px; }
+  .stop b { display:block; font-size:30px; color:var(--c); }
+  .stop.now { color:#fff; font-weight:bold; }
+  .stop.now b { font-size:40px; text-shadow:0 0 18px var(--c); }
+  .stop.done { opacity:.45; }
+  .rail { flex:1; height:5px; background:repeating-linear-gradient(90deg,#ffd166 0 14px,transparent 14px 24px); border-radius:3px; }
+  .table { display:grid; grid-template-columns: 1.65fr 1fr; gap:16px; }
+  .zone { background:rgba(27,39,72,.72); border:1px solid #3c4f83; border-radius:14px; padding:10px 14px; margin-top:12px; }
+  .seats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .seat.empty { border:2px dashed #54679b; border-radius:12px; color:#8fa1c9; display:flex;
+    align-items:center; justify-content:center; min-height:118px; font-style:italic; }
+  .hand { display:flex; gap:12px; flex-wrap:wrap; }
+  .card { width:176px; min-height:150px; text-align:left; cursor:pointer; position:relative;
+    background:linear-gradient(160deg,#fff8e7,#f3dfae); color:#26304d; border:4px solid var(--c,#ffd166);
+    border-radius:14px; padding:10px 12px; font-family:inherit; box-shadow:0 6px 0 rgba(0,0,0,.35);
+    display:flex; flex-direction:column; gap:3px; transition:transform .12s; }
+  .card:hover { transform:translateY(-5px) rotate(-.6deg); }
+  .card b { font-size:21px; } .card i { color:#6b5a2a; font-size:15px; }
+  .card .shape { font-size:34px; color:var(--c); line-height:1; }
+  .card .fare { position:absolute; top:8px; right:10px; font-size:20px; font-weight:bold; color:#7a4a12; }
+  .card .home { font-weight:bold; font-size:16px; }
+  .card .patience { color:#d90429; font-size:18px; letter-spacing:2px; }
+  .card q { font-size:14px; color:#4c5878; }
+  .seat .card { width:100%; min-height:118px; cursor:default; }
+  .seat .card q { display:none; }
+  .rivalcard { display:inline-block; background:#3a2140; border:2px solid var(--c,#888); border-radius:9px;
+    padding:6px 10px; margin:3px; font-size:15px; }
+  .rivalcard.dim { color:#9a8fb5; }
+  .actions { display:flex; gap:14px; align-items:center; margin-top:16px; }
+  button.drive, .actions button { background:#ffd166; color:#3a2703; border:0; border-radius:12px;
+    font-family:inherit; font-size:20px; font-weight:bold; padding:13px 26px; cursor:pointer;
+    box-shadow:0 5px 0 #a8741a; }
+  button.drive:hover, .actions button:hover { filter:brightness(1.07); }
+  .keeps { color:#9fd8e8; font-size:16px; }
+  .log { margin-top:12px; color:#c9d4f2; font-size:15px; }
+  .log p { margin:3px 0; }
+  .drafttitle { font-size:30px; }
+  .card.keep { background:linear-gradient(160deg,#e8fbff,#bfe9f5); }
+  .end { text-align:center; padding:70px 30px; }
+  .end h2 { font-size:58px; letter-spacing:4px; }
+  .end.win h2 { color:#ffd166; } .end.lose h2 { color:#ff8fa3; }
+  .end p { font-size:21px; }
+  .scoreboard { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin:26px 0; font-size:19px; }
+  .scoreboard span { background:#1b2748; border:2px solid #ffd166; border-radius:12px; padding:14px 20px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
