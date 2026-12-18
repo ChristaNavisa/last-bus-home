@@ -4,6 +4,8 @@
 ![rank](https://make.fun/badge/best-card-game-20261218-0000/ChristaNavisa/last-bus-home/rank.svg)
 ![reward](https://make.fun/badge/best-card-game-20261218-0000/ChristaNavisa/last-bus-home/reward.svg)
 
+Entered in [Make the best card game](https://make.fun/bounty/best-card-game-20261218-0000) on make.fun.
+
 Board them before their patience runs out, ride the night route, and set
 each one down at their home district. A complete card game in static files:
 open `game/index.html` in a desktop browser and play, keyboard and mouse.
